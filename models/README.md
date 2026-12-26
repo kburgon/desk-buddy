@@ -25,7 +25,9 @@ To open it, pry at the notches at the front centre and the top of the back.
 ## Check before printing
 
 - Measured for the ESP32-2432S028(R): 86 x 50 mm board, holes 78 x 42 mm apart.
-- Two-USB boards differ; check `usb_span` against the position of your USB-C port.
+- The USB opening fits a USB-C plug only; a micro-USB port is covered.
+- Check `usb_y` against your board: port centre, 23.3 mm up from the bottom edge.
 - Print `key_plate.scad` first to test the switch fit; adjust `key_cutout` if needed.
-- If the snaps are too tight or loose, adjust `bump` and `tab_gap`.
+- If the snaps are too tight or loose, adjust `bump` and `tab_gap`
+  (tabs) or `ridge_h` (upper bezel ridges).
 - The microSD slot can only be reached with the bezel off.

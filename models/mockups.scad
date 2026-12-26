@@ -10,7 +10,7 @@ module cyd() {
         }
         color("#222") translate([-lcd_size[0]/2, -lcd_size[1]/2, pcb[2]]) cube(lcd_size);
         color("silver") {
-            translate([38.1, -13.2, -2.5]) cube([5.5, 7.8, 2.5]);   // micro-USB
+            translate([36.5, usb_y - 4.55, usb_z - 1.6]) cube([7.1, 9.1, 3.2]); // USB-C
             translate([-2.6, -24.9, -1.8]) cube([15, 15, 1.8]);     // microSD slot
         }
         color("white") {
@@ -24,8 +24,9 @@ module cyd() {
 }
 
 module usb_plug() {
-    color("#333") screen_frame() translate([43.7, board_y - 9.3 - 5.5, pcb_back - 1.25 - 4])
-        cube([25, 11, 8]);
+    color("#333") screen_frame() translate([43.7, board_y + usb_y, pcb_back + usb_z])
+        rotate([90, 0, 90]) linear_extrude(25) offset(usb_corner_r)
+            square([for (d = usb_plug) d - 2*usb_corner_r], center = true);
 }
 
 module choc_keys() {

@@ -10,6 +10,7 @@ module base() {
         }
         at_key_tabs()   snap_pocket(key_tab_w, key_tab_len);
         at_bezel_tabs() snap_pocket(bez_tab_w, bez_tab_len);
+        at_bezel_ridges() ridge_groove();
         usb_opening();
         vents();
         // recesses for 10 mm stick-on rubber feet
@@ -41,11 +42,12 @@ module shell() {
 }
 
 // Side-wall ribs that hold the CYD against the bezel once it is snapped on.
+// The upper pair runs back to the rear wall, stiffening the walls at the snap ridges.
 module pcb_ribs() {
     reach = inner_w/2 - 40.7;
-    screen_frame() for (s = [-1, 1], r = [[-21, -17.2], [19, 25]])
-        translate([s*inner_w/2, board_y, pcb_back - 0.1 - 6])
-            linear_extrude(6) polygon([
+    screen_frame() for (s = [-1, 1], r = [[-21, -17.2, 6], [19, 25, 12]])
+        translate([s*inner_w/2, board_y, pcb_back - 0.1 - r[2]])
+            linear_extrude(r[2]) polygon([
                 [s*eps*10, r[0] - reach], [-s*reach, r[0]],
                 [-s*reach, r[1]], [s*eps*10, r[1]]
             ]);
@@ -58,9 +60,15 @@ module plate_posts() {
             cube([4, 3, key_top_z - plate_t - floor_t + eps]);
 }
 
+// Sized for the plug body, not just the port: the port sits about 2 mm inside
+// the wall, so the plug has to reach through it to seat.
 module usb_opening() {
-    screen_frame() translate([inner_w/2 - 1, board_y + usb_span[0], -bezel_t - usb_depth])
-        cube([wall + 2, usb_span[1] - usb_span[0], usb_depth + 1]);
+    screen_frame() translate([inner_w/2 - 1, board_y + usb_y, pcb_back + usb_z])
+        rotate([90, 0, 90]) linear_extrude(side_wall + 2) offset(usb_corner_r)
+            square([for (d = usb_plug) d + 2*usb_gap - 2*usb_corner_r], center = true);
+    // shallow channel so the port clears the wall as the bezel goes on
+    screen_frame() translate([inner_w/2 - 1, board_y + usb_y - 5.5, pcb_back + usb_z - 2.5])
+        cube([1.4, 11, 20]);
 }
 
 module vents() {

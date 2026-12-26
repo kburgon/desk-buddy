@@ -8,11 +8,12 @@ eps = 0.01;
 
 /* ---- Main layout ---- */
 screen_angle = 70;    // angle between the screen and the desk
-wall         = 2.4;
+wall         = 2.4;   // front and rear walls
+side_wall    = 2.0;
 floor_t      = 2.4;
 corner_r     = 3;
-inner_w      = 91;    // CYD (86) + room for the snap tabs to flex
-outer_w      = inner_w + 2*wall;
+inner_w      = 87.6;  // CYD (86) + its USB port, which overhangs by 0.6
+outer_w      = inner_w + 2*side_wall;
 
 /* ---- Keys: Kailh Choc v1 (PG1350) ---- */
 key_count    = 4;
@@ -32,8 +33,11 @@ pcb_hole_d   = 3.2;
 lcd_size     = [69, 50, 3.6];   // height is above the PCB front
 view_centre  = [-2.5, 0];       // visible area is offset away from the USB end
 view_size    = [58, 44];
-usb_span     = [-16.8, 5.8];    // USB opening along the board's short edge
-usb_depth    = 12.2;            // USB opening front-to-back; fits plug overmoulds
+usb_y        = -1.7;            // USB-C port centre along the board's short edge
+usb_z        = -1.6;            // USB-C port centre, relative to the PCB back
+usb_plug     = [12.35, 6.5];    // plug body; largest size the USB-C spec allows
+usb_gap      = 0.3;             // space around the plug body, each side
+usb_corner_r = 2;
 
 /* ---- Bezel ---- */
 bezel_t      = 2.4;
@@ -53,6 +57,11 @@ tab_gap      = 0.2;   // tab face to wall
 bump         = 0.7;   // bump height; grip = bump - tab_gap
 key_tab_len  = 8.6;
 bez_tab_len  = 10;
+ridge_y      = 11;    // upper bezel snap ridges, from the board centre
+ridge_w      = 12;
+ridge_h      = 0.65;  // grip = ridge_h - ridge_gap
+ridge_gap    = 0.15;
+rim_depth    = 3.5;   // must stay in front of the PCB
 
 function key_x(i) = (i - (key_count-1)/2) * key_pitch;
 
@@ -77,7 +86,22 @@ module snap_pocket(w, len) {
     translate([-w/2 - 0.4, -eps, bottom]) cube([w + 0.8, bump - tab_gap + 0.3, top - bottom]);
 }
 
-// Tab positions, shared by the tabs and their pockets. Child 0 is wide, child 1 narrow.
+// Stiff rim with a shallow ridge. It fits in front of the PCB, so it adds no width;
+// the side wall flexes instead. The wall it grips is the plane Y=0.
+module snap_ridge() {
+    translate([0, -ridge_gap, 0]) rotate([90, 0, 90])
+        translate([0, 0, -ridge_w/2]) linear_extrude(ridge_w) polygon([
+            [-1.8, eps], [-1.8, -rim_depth], [0, -rim_depth], [0, -3.4],
+            [ridge_h, -2.4], [ridge_h, -2.2], [0, -2.2 + ridge_h], [0, eps]
+        ]);
+}
+module ridge_groove() {
+    top = -2.2 + ridge_h - ridge_gap + 0.1;
+    translate([-ridge_w/2 - 0.4, -eps, -rim_depth])
+        cube([ridge_w + 0.8, ridge_h - ridge_gap + 0.25, rim_depth + top]);
+}
+
+// Tab positions, shared by the tabs and their pockets.
 module at_key_tabs() {
     translate([0, 0, key_top_z - plate_t]) {
         for (x = [-26, 26]) translate([x, wall, 0]) rotate(180) children();
@@ -85,8 +109,12 @@ module at_key_tabs() {
     }
 }
 module at_bezel_tabs() {
-    screen_frame() for (s = [-1, 1], y = [-29.5, 10])
-        translate([s*inner_w/2, board_y + y, -bezel_t]) rotate(-s*90) children();
+    screen_frame() for (s = [-1, 1])
+        translate([s*inner_w/2, board_y - 29.5, -bezel_t]) rotate(-s*90) children();
+}
+module at_bezel_ridges() {
+    screen_frame() for (s = [-1, 1])
+        translate([s*inner_w/2, board_y + ridge_y, -bezel_t]) rotate(-s*90) children();
 }
 key_tab_w = 12;
 bez_tab_w = 6.6;

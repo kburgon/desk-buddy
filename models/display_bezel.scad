@@ -15,6 +15,7 @@ module display_bezel() {
     }
     pcb_mounts();
     at_bezel_tabs() snap_tab(bez_tab_w, bez_tab_len);
+    at_bezel_ridges() snap_ridge();
 }
 
 // Screen window, chamfered so the edge does not block touches.
