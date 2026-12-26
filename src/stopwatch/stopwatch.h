@@ -13,10 +13,9 @@ class Stopwatch {
     running_ = !running_;
   }
 
-  // Stops and returns to zero.
+  // Returns to zero. Does nothing while running.
   void reset() {
-    running_ = false;
-    accumulatedUs_ = 0;
+    if (!running_) accumulatedUs_ = 0;
   }
 
   uint32_t seconds(uint64_t nowUs) const {

@@ -1,4 +1,4 @@
-// Stopwatch for the Cheap Yellow Display. Key 2 starts/stops, key 3 resets.
+// Stopwatch for the Cheap Yellow Display. Key 2 starts/stops, key 3 resets when stopped.
 #include <Adafruit_ILI9341.h>
 #include <SPI.h>
 #include <esp_timer.h>

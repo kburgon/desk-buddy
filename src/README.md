@@ -11,7 +11,7 @@ Counted from the left. Wire each switch between its pin and GND.
 | --- | --- | --- |
 | 1 | Not used yet | - |
 | 2 | Start/stop | GPIO22 (CN1) |
-| 3 | Stop and reset to zero | GPIO27 (CN1) |
+| 3 | Reset to zero, only when stopped | GPIO27 (CN1) |
 | 4 | Not used yet | - |
 
 Change the pins, screen rotation or color inversion in `stopwatch/config.h`.
