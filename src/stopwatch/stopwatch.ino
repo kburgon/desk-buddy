@@ -96,7 +96,8 @@ void setup() {
 
   tftSpi.begin(TFT_SCLK_PIN, TFT_MISO_PIN, TFT_MOSI_PIN, TFT_CS_PIN);
   tft.begin();
-  tft.setRotation(SCREEN_ROTATION);
+  tft.setRotation(1);  // makes the library use 320x240 coordinates
+  tft.sendCommand(ILI9341_MADCTL, &SCREEN_MADCTL, 1);
   tft.invertDisplay(INVERT_COLORS);
   tft.fillScreen(BACKGROUND);
   drawColons();

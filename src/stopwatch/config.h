@@ -10,7 +10,10 @@ constexpr int8_t TFT_CS_PIN = 15;
 constexpr int8_t TFT_DC_PIN = 2;
 constexpr int8_t TFT_BACKLIGHT_PIN = 21;
 
-constexpr uint8_t SCREEN_ROTATION = 1;  // use 3 if the picture is upside down
+// This panel is landscape by default, unlike most ILI9341 panels, so the
+// library's landscape rotations would turn the picture to portrait.
+// Value for the controller's MADCTL register: 0x08, or 0xC8 to turn it 180 degrees.
+constexpr uint8_t SCREEN_MADCTL = 0x08;
 constexpr bool INVERT_COLORS = false;   // use true if the background is white
 
 // Keys, counted from the left. Each switch connects its pin to GND.
