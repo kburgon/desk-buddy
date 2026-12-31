@@ -12,6 +12,8 @@ Adafruit_ILI9341 tft(&tftSpi, TFT_DC_PIN, TFT_CS_PIN);
 Stopwatch stopwatch;
 DebouncedKey startStopKey;
 DebouncedKey resetKey;
+uint64_t lastPressUs = 0;
+uint8_t shownBrightness = 0;
 
 // HH:MM:SS layout, in pixels.
 constexpr int SCREEN_W = 320;
@@ -88,6 +90,12 @@ void drawColons() {
   }
 }
 
+void setBrightness(uint8_t brightness) {
+  if (brightness == shownBrightness) return;
+  analogWrite(TFT_BACKLIGHT_PIN, brightness);
+  shownBrightness = brightness;
+}
+
 void setup() {
   pinMode(KEY_2_PIN, INPUT_PULLUP);
   pinMode(KEY_3_PIN, INPUT_PULLUP);
@@ -102,17 +110,22 @@ void setup() {
   tft.fillScreen(BACKGROUND);
   drawColons();
   showTime(0);
-  digitalWrite(TFT_BACKLIGHT_PIN, HIGH);
+  setBrightness(FULL_BRIGHTNESS);
+  lastPressUs = esp_timer_get_time();
 }
 
 void loop() {
   const uint64_t now = esp_timer_get_time();
   if (startStopKey.pressed(digitalRead(KEY_2_PIN) == LOW, now)) {
     stopwatch.toggle(now);
+    lastPressUs = now;
   }
   if (resetKey.pressed(digitalRead(KEY_3_PIN) == LOW, now)) {
     stopwatch.reset();
+    lastPressUs = now;
   }
+  setBrightness(now - lastPressUs < DIM_AFTER_US ? FULL_BRIGHTNESS
+                                                 : DIM_BRIGHTNESS);
   showTime(stopwatch.seconds(now));
   delay(1);
 }

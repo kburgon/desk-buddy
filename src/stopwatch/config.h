@@ -17,6 +17,11 @@ constexpr int8_t TFT_BACKLIGHT_PIN = 21;
 constexpr uint8_t SCREEN_MADCTL = 0x88;
 constexpr bool INVERT_COLORS = false;   // use true if the background is white
 
+// Backlight brightness, 0-255. It dims when no key is pressed for DIM_AFTER_US.
+constexpr uint8_t FULL_BRIGHTNESS = 255;
+constexpr uint8_t DIM_BRIGHTNESS = 25;
+constexpr uint64_t DIM_AFTER_US = 30 * 1000000ULL;
+
 // Keys, counted from the left. Each switch connects its pin to GND.
 // Keys 1 and 4 are not used yet.
 constexpr uint8_t KEY_2_PIN = 22;  // start/stop, on connector CN1

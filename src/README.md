@@ -14,7 +14,12 @@ Counted from the left. Wire each switch between its pin and GND.
 | 3 | Reset to zero, only when stopped | GPIO27 (CN1) |
 | 4 | Not used yet | - |
 
-Change the pins, screen rotation or color inversion in `stopwatch/config.h`.
+The backlight dims after 30 seconds without a key press, even while the
+stopwatch runs. Pressing key 2 or 3 restores full brightness and still does the
+key's action.
+
+Change the pins, screen rotation, color inversion, dim delay or brightness in
+`stopwatch/config.h`.
 
 ## Build and upload
 
